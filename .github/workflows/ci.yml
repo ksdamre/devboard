@@ -38,6 +38,7 @@ jobs:
       - name: Docker Setup
         uses: docker/login-action@v4
         with:
+          #username and password(Dockerhub token) need to be add in secret content in setting of github
           username: ${{vars.DOCKERHUB_USERNAME}}
           password: ${{secrets.DOCKERHUB_TOKEN}}
 
