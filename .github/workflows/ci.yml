@@ -84,7 +84,7 @@ jobs:
         # Code Formatting(indentation with tabs, spacing, bracket placement)
       - name: Run Go Formatter
         run: go fmt
-        working-diretory: backend
+        working-directory: backend
 
         # Static Analysis / Bug Catching
       - name: Run Go Vet
