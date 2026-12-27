@@ -10,9 +10,10 @@ on:
 
 jobs: 
 
-
+# Frontend
   #lint,build,test and push frontend code first
   frontend:
+    #Github runner
     runs-on: ubuntu-latest
     steps:
         #clone code
@@ -44,7 +45,7 @@ jobs:
 
 
         #To setup docker.
-        #Build and push image.
+        #Build and push image
       - name: Docker Setup
         uses: docker/login-action@v4
         with:
@@ -60,11 +61,12 @@ jobs:
           push: true
           tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-frontend:latest
 
-
-
-
-  #lint,build,test and push backend code
-  frontend:
+  
+  
+#Backend
+  #lint,build,test and push backend code first
+  backend:
+    #Github runner
     runs-on: ubuntu-latest
     steps:
         #clone code
@@ -73,25 +75,25 @@ jobs:
 
         #setup nodejs
       - name: setup Nodejs
-        uses: actions/setup-node@v6
+        uses: actions/setup-go@v6
         with: 
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          go-version: '1.23'
+          go-version-file: 'go.mod'
+          cache-dependency-path: go.sum
 
-        #install packages
-      - name: Install npm package
-        run: npm install
-        working-directory: backend
+        # Code Formatting(indentation with tabs, spacing, bracket placement)
+      - name: Run Go Formatter
+        run: go fmt
+        working-diretory: backend
 
-        # run linter and check syntax and all
-      - name: Run Linter
-        run: npm  run lint
+        # Static Analysis / Bug Catching
+      - name: Run Go Vet
+        run: go vet
         working-directory: backend
 
         #test the code is running properly or not
       - name: Run tests
-        run: npm run test
+        run: go test
         working-directory: backend
 
 
@@ -111,3 +113,4 @@ jobs:
           context: ./backend
           push: true
           tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-backend:latest
+
