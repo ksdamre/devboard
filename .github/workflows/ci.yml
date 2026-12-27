@@ -44,7 +44,7 @@ jobs:
 
 
         #To setup docker.
-        #Build and push image
+        #Build and push image.
       - name: Docker Setup
         uses: docker/login-action@v4
         with:
