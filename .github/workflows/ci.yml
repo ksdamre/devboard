@@ -35,6 +35,9 @@ jobs:
         run: npm run test
         working-directory: frontend
 
+
+        #To setup docker.
+        #Build and push image
       - name: Docker Setup
         uses: docker/login-action@v4
         with:
