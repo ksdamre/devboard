@@ -116,6 +116,6 @@ jobs:
 
   deploy: 
     needs: [frontend,backend]
-    uses: ./.github/worksflows/cd.yml
+    uses: ./.github/workflows/cd.yml
     secrets: inherit
 
