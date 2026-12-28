@@ -3,7 +3,7 @@
 name: CD
 
 on: 
-  workfloe-call:
+  workflow-call:
 
 jobs:
   deploy:
