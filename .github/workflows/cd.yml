@@ -1,6 +1,6 @@
 
 # Goal: Deploy Docker images built and pushed by CI
-# after the CI workflow succeeds.
+# after the CI workflow succeeds
 
 name: CD
 
