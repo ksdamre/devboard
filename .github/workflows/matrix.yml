@@ -1,5 +1,5 @@
 #Goal:To install multiple version of GO and
-#do linting to multiple version
+#do linting to multiple version.
 name: Go Linter 
 
 on:
