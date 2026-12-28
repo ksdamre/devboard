@@ -31,7 +31,7 @@ jobs:
       - name: Deploy Containers
         run: |
           docker compose pull
-          docker compose up -d
+          docker compose up -d --force-recreate
 
       # Verify running containers
       - name: Check Running Containers
