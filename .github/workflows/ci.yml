@@ -130,6 +130,6 @@ jobs:
   # DEPLOYMENT
   # =========================
   deploy:
-    needs: [lint-frontend, lint-backend]
+    needs: [lint-frontend, lint-backend, build-and-push]
     uses: ./.github/workflows/cd.yml
     secrets: inherit
