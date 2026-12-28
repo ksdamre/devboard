@@ -113,7 +113,7 @@ jobs:
           context: ./backend
           push: true
           tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-backend:latest
-
+  #This job call cd.yml file via using path
   deploy: 
     needs: [frontend,backend]
     uses: ./.github/workflows/cd.yml
