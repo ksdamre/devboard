@@ -30,8 +30,9 @@ jobs:
       # Deploy containers using Docker Compose
       - name: Deploy Containers
         run: |
-          docker compose pull
-          docker compose up -d --force-recreate
+          docker compose pull frontend backend
+          docker compose up -d --force-recreate --remove-orphans
+          docker compose ps
 
       # Verify running containers
       - name: Check Running Containers
