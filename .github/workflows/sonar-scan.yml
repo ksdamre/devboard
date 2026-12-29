@@ -14,7 +14,8 @@ jobs:
               uses: actions/checkout@v4
               with:
                 fetch-depth: 0
-
+            
+            # sonar scanning
             - name: Sonar scanning
               uses: SonarSource/sonarqube-scan-action@v7
               env:
