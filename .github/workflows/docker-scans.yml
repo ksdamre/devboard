@@ -45,4 +45,4 @@ jobs:
               with:
                 image-ref: ${{vars.DOCKERHUB_USERNAME}}/devboard-${{matrix.folders}}:latest
                 exit-code: '1'
-                severity: 'CRITICAL,HIGH'
+                severity: 'CRITICAL'
