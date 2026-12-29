@@ -1,0 +1,20 @@
+#Goal: to check whether the application code coverage doesn't have security threats/issue
+#command to install and setup sonarqube : "docker run -itd --name SonarQube-Server -p 9000:9000 sonarqube:community"
+
+name: Sonar Qube Scan
+
+on:
+    workflow_call:
+
+jobs:
+    sonar-scanner:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code checkout/clone code
+              uses: actions/checkout@v4
+
+            - name: SonarQube scan
+              uses: SonarSource/sonarqube-scan-action@v8.2.0
+              env:
+                SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+                SONAR_HOST_URL: ${{secrets.SONAR_HOST_URL}}

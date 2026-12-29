@@ -8,24 +8,36 @@ on:
   workflow_dispatch:
 
 jobs:
-  # CODE QUALITY AND SAST
-
+  
+# CODE QUALITY AND SAST
   code-quality:
     name: Code Quality and Security
     uses: ./.github/workflows/code-qaulity.yml
 
+#SECRETE SCANNING
   secret-scanning:
     name: Secret scanning 
     uses: ./.github/workflows/secret-scanning.yml
 
+#CHECK ALL DEPENDENCIES
   dependency-check:
     name: dependency scanning
     uses: ./.github/workflows/dependency-scan.yml
 
+#DOCKER LINT AND BUILD A DOCKER IMAGE
   docker-check:
     name: docker scanning
     uses: ./.github/workflows/docker-scans.yml
     secrets: inherit
+
+#SONARQUBE(code quality and security analysis tool)
+  sonar-scanner:
+    name: sonar scanning
+    uses: ./.github/workflows/sonar-scan.yml
+    secrets: inherit
+
+# #DOCKER PUSH IMAGE TO THE DOCKERHUB
+# push-to-docker-hub:
 
 
 
