@@ -1,6 +1,6 @@
 
 # Stage 1: Build the Go application
-FROM dhi.io/golang:1.23-alpine3.21-dev AS builder
+FROM dhi.io/golang:1.25-alpine3.21-dev AS builder
 
 WORKDIR /app
 
