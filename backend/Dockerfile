@@ -1,30 +1,28 @@
-# Single-stage: build and run the Go binary from the same golang image.
-FROM dhi.io/golang:1-alpine AS builder
+
+# Stage 1: Build the Go application
+FROM dhi.io/golang:1.23-alpine3.21-dev AS builder
 
 WORKDIR /app
 
-# Download deps first for better layer caching.
+# Copy dependency files first for better caching
 COPY go.mod go.sum ./
+
+# Download Go dependencies
 RUN go mod download
 
-# Build the binary.
+# Copy application source code
 COPY . .
-RUN CGO_ENABLED=0 go build -o devboard-backend .
 
-#stage 2
-FROM dhi.io/golang:1.alpine
+# Compile the application
+RUN CGO_ENABLED=0 GOOS=linux go build -o devboard-backend .
+
+# Stage 2: Minimal runtime image
+FROM dhi.io/static:20230311
 
 WORKDIR /app
 
-#copy the compiled binary from  the builder stage
-COPY --from=builder /app/devboard-backend/ /devboard-backend
+# Copy compiled binary
+COPY --from=builder /app/devboard-backend /app/devboard-backend
 
-#Ensure binary is executable
-RUN chmod +x ./devboard-backend
-
-#DHI image runs as nonroot by default
-USER nonroot
-
-EXPOSE 8080
-
-ENTRYPOINT ["./devboard-backend"]
+# Run the application
+ENTRYPOINT ["/app/devboard-backend"]
