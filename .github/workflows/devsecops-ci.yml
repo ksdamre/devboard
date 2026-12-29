@@ -39,7 +39,7 @@ jobs:
 # code tests
   code-tests:
     name: testing source code
-    uses: ./.github/workflows/sonar-scan.yml
+    uses: ./.github/workflows/code-tests.yml
 
 
     # #DOCKER PUSH IMAGE TO THE DOCKERHUB
