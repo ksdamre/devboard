@@ -13,3 +13,7 @@ jobs:
   code-quality:
     name: Code Quality and Security
     uses: ./.github/workflows/code-qaulity.yml
+
+  secret-scanning:
+    name: Secret scanning 
+    uses: ./.github/workflows/secret-scanning.yml
