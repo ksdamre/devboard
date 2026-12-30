@@ -56,6 +56,11 @@ jobs:
     uses: ./.github/workflows/cd.yml
     secrets: inherit
 
+#DAST scanning (It needs deployment first)
+  dast-scan:
+    needs: [deploy]
+    uses: ./.github/workflows/dast.yml
+    secrets: inherit
 
 
 
