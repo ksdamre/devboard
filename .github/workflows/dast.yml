@@ -1,29 +1,41 @@
-#Goal : TO ensure my running application is free from OWASP top 10 security issues
+# Goal: Ensure the running application is free from OWASP Top 10 security issues
 name: OWASP ZAP DAST SCAN
 
 on:
-    workflow_call:
+  workflow_call:
+    secrets:
+      EC2_HOST:
+        required: true
 
 jobs:
-    scan:
-        runs-on: ubuntu-latest
-        steps:
-            - name: code checkout/code clone
-              uses: actions/checkout@v4
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Wait for services to be healthy
-              run: |
-                timeout 60s bash -c '
-                until curl -sf "http://${{ secrets.EC2_HOST }}:8080" > /dev/null; do
-                echo "Waiting for service on port 8080..."
-                sleep 3
-                done
-                '
+      - name: Wait for services to be healthy
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          if [ -z "$EC2_HOST" ]; then
+            echo "Error: EC2_HOST secret is empty. Ensure the caller workflow passes secrets."
+            exit 1
+          fi
 
-            - name: OWASP ZAP Baseline Scan
-              uses: zaproxy/action-baseline@v0.14.0
-              with:
-                token: ${{secrets.GITHUB_TOKEN}}
-                target: 'http://${{secrets.EC2_HOST}}:8080'
-                fail_action: false
-                allow_issue_writing: false
+          timeout 90s bash -c '
+            until STATUS=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 "http://${EC2_HOST}:8080"); [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 400 ]; do
+              echo "Waiting for service on port 8080 (last HTTP status: ${STATUS:-timeout})..."
+              sleep 3
+            done
+          '
+
+      # Note: Use action-full-scan for active OWASP Top 10 testing (SQLi, XSS, etc.)
+      # Switch back to action-baseline if you only want non-intrusive passive checks
+      - name: OWASP ZAP Full Scan
+        uses: zaproxy/action-full-scan@v0.12.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target: 'http://${{ secrets.EC2_HOST }}:8080'
+          fail_action: true
+          allow_issue_writing: false
