@@ -42,11 +42,18 @@ jobs:
     uses: ./.github/workflows/code-tests.yml
 
 
-    # #DOCKER PUSH IMAGE TO THE DOCKERHUB
+# DOCKER PUSH IMAGE TO THE DOCKERHUB
   push-image:
     name: push image to dockerhub
     needs: [code-quality,code-tests,sonar-scanner,docker-check,dependency-check,secret-scanning]
     uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+# Deploy
+  deploy:
+    needs: [push-image]
+    name: delpoy CI Pipeline
+    uses: ./.github/workflows/cd.yml
     secrets: inherit
 
 
