@@ -5,9 +5,6 @@ name: OWASP ZAP DAST SCAN
 
 on:
   workflow_call:
-    secrets:
-      GITHUB_TOKEN:
-        required: false
 
 jobs:
   scan:
